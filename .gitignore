@@ -1,3 +1,19 @@
+<<<<<<< HEAD
+node_modules/
+.expo/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.expo-shared/
+web-build/
+
+# macOS
+.DS_Store
+
+# Local env files
+.env*.local
+=======
 # Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
 
 # dependencies
@@ -41,3 +57,4 @@ app-example
 # generated native folders
 /ios
 /android
+>>>>>>> main

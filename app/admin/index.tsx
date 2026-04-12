@@ -101,7 +101,7 @@ const AdminDashboard = () => {
               'Quản lý thiết bị CNTT',
               <Monitor />,
               '#10b981',
-              () => showUnderConstruction('Quản lý thiết bị CNTT')
+              () => router.push('/admin/devices')
             )}
             {renderMenuItem(
               'Theo dõi sự cố thiết bị',
