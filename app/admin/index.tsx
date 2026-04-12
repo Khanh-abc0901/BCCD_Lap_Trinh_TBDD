@@ -1,7 +1,32 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, SafeAreaView } from 'react-native';
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+  SafeAreaView,
+  Dimensions,
+  Alert,
+  Platform,
+} from 'react-native';
 import { useRouter } from 'expo-router';
-import { LogOut, Monitor, Users, Activity, Settings } from 'lucide-react-native';
+import {
+  LogOut,
+  Users,
+  Monitor,
+  List,
+  Calendar,
+  Bell,
+  Activity,
+  History,
+  AlertTriangle,
+  Zap,
+  PieChart,
+  ChevronRight,
+} from 'lucide-react-native';
+
+const { width } = Dimensions.get('window');
 
 const AdminDashboard = () => {
   const router = useRouter();
@@ -10,42 +35,130 @@ const AdminDashboard = () => {
     router.replace('/login');
   };
 
-  const stats = [
-    { id: 1, title: 'Tổng Thiết Bị', value: '150', icon: <Monitor size={24} color="#3b82f6" />, bgColor: '#dbeafe' },
-    { id: 2, title: 'Người Dùng', value: '45', icon: <Users size={24} color="#10b981" />, bgColor: '#d1fae5' },
-    { id: 3, title: 'Yêu Cầu Mới', value: '12', icon: <Activity size={24} color="#f59e0b" />, bgColor: '#fef3c7' },
-    { id: 4, title: 'Bảo Trì', value: '5', icon: <Settings size={24} color="#ef4444" />, bgColor: '#fee2e2' },
-  ];
+  const showUnderConstruction = (title: string) => {
+    const message = `Chức năng "${title}" đang được phát triển. Vui lòng quay lại sau!`;
+    if (Platform.OS === 'web') {
+      window.alert(message);
+    } else {
+      Alert.alert('Thông báo', message);
+    }
+  };
+
+  const renderMenuItem = (
+    title: string,
+    icon: React.ReactNode,
+    color: string,
+    onPress: () => void
+  ) => (
+    <TouchableOpacity style={styles.menuItem} onPress={onPress}>
+      <View style={[styles.iconBox, { backgroundColor: color + '20' }]}>
+        {React.cloneElement(icon as React.ReactElement, { color: color, size: 24 })}
+      </View>
+      <View style={styles.menuTextContainer}>
+        <Text style={styles.menuTitle}>{title}</Text>
+      </View>
+      <ChevronRight size={20} color="#9ca3af" />
+    </TouchableOpacity>
+  );
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.header}>
           <View>
-            <Text style={styles.greeting}>Xin chào, Quản trị viên</Text>
-            <Text style={styles.subtitle}>Tổng quan hệ thống phân quyền Admin</Text>
+            <Text style={styles.greeting}>Admin Dashboard</Text>
+            <Text style={styles.subtitle}>Hệ thống quản lý bảo trì thiết bị CNTT</Text>
           </View>
           <TouchableOpacity style={styles.logoutButton} onPress={handleLogout}>
             <LogOut size={20} color="#ef4444" />
           </TouchableOpacity>
         </View>
 
-        <View style={styles.statsContainer}>
-          {stats.map((stat) => (
-            <View key={stat.id} style={styles.statCard}>
-              <View style={[styles.iconContainer, { backgroundColor: stat.bgColor }]}>
-                {stat.icon}
-              </View>
-              <Text style={styles.statValue}>{stat.value}</Text>
-              <Text style={styles.statTitle}>{stat.title}</Text>
-            </View>
-          ))}
+        {/* System Admin Group */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeader}>Quản Trị Hệ Thống</Text>
+          <View style={styles.menuContainer}>
+            {renderMenuItem(
+              'Quản lý người dùng',
+              <Users />,
+              '#3b82f6',
+              () => router.push('/admin/users')
+            )}
+            {renderMenuItem(
+              'Quản lý danh mục thiết bị',
+              <List />,
+              '#8b5cf6',
+              () => showUnderConstruction('Quản lý danh mục thiết bị')
+            )}
+          </View>
         </View>
 
+        {/* Equipment Management Group */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Hoạt động gần đây</Text>
-          <View style={styles.card}>
-            <Text style={styles.cardText}>Không có hoạt động nào mới.</Text>
+          <Text style={styles.sectionHeader}>Quản Lý Thiết Bị</Text>
+          <View style={styles.menuContainer}>
+            {renderMenuItem(
+              'Quản lý thiết bị CNTT',
+              <Monitor />,
+              '#10b981',
+              () => showUnderConstruction('Quản lý thiết bị CNTT')
+            )}
+            {renderMenuItem(
+              'Theo dõi sự cố thiết bị',
+              <AlertTriangle />,
+              '#f59e0b',
+              () => showUnderConstruction('Theo dõi sự cố thiết bị')
+            )}
+          </View>
+        </View>
+
+        {/* Maintenance Coordination Group */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeader}>Điều Phối Bảo Trì</Text>
+          <View style={styles.menuContainer}>
+            {renderMenuItem(
+              'Đặt lịch bảo trì phòng ngừa',
+              <Calendar />,
+              '#ec4899',
+              () => showUnderConstruction('Đặt lịch bảo trì phòng ngừa')
+            )}
+            {renderMenuItem(
+              'Quản lý tiến độ bảo trì',
+              <Activity />,
+              '#06b6d4',
+              () => showUnderConstruction('Quản lý tiến độ bảo trì')
+            )}
+            {renderMenuItem(
+              'Lịch sử bảo dưỡng',
+              <History />,
+              '#64748b',
+              () => showUnderConstruction('Lịch sử bảo dưỡng')
+            )}
+          </View>
+        </View>
+
+        {/* Automation & Analytics Group */}
+        <View style={styles.section}>
+          <Text style={styles.sectionHeader}>Tự Động & Thống Kê</Text>
+          <View style={styles.menuContainer}>
+            {renderMenuItem(
+              'Nhắc nhở tự động',
+              <Bell />,
+              '#f97316',
+              () => showUnderConstruction('Nhắc nhở tự động')
+            )}
+            {renderMenuItem(
+              'Cảnh báo sớm',
+              <Zap />,
+              '#eab308',
+              () => showUnderConstruction('Cảnh báo sớm')
+            )}
+            {renderMenuItem(
+              'Thống kê / Báo cáo',
+              <PieChart />,
+              '#ef4444',
+              () => showUnderConstruction('Thống kê / Báo cáo')
+            )}
           </View>
         </View>
       </ScrollView>
@@ -56,93 +169,83 @@ const AdminDashboard = () => {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f3f4f6',
+    backgroundColor: '#f8fafc',
   },
   container: {
     padding: 24,
+    paddingBottom: 40,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 32,
-    marginTop: 20,
+    marginTop: Platform.OS === 'ios' ? 0 : 20,
   },
   greeting: {
-    fontSize: 24,
-    fontWeight: '700',
-    color: '#1f2937',
+    fontSize: 28,
+    fontWeight: '800',
+    color: '#1e293b',
   },
   subtitle: {
     fontSize: 14,
-    color: '#6b7280',
+    color: '#64748b',
     marginTop: 4,
-  },
-  logoutButton: {
-    padding: 10,
-    backgroundColor: '#fee2e2',
-    borderRadius: 12,
-  },
-  statsContainer: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    gap: 16,
-    marginBottom: 32,
-  },
-  statCard: {
-    width: '47%',
-    backgroundColor: '#ffffff',
-    padding: 20,
-    borderRadius: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 2,
-  },
-  iconContainer: {
-    width: 48,
-    height: 48,
-    borderRadius: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  statValue: {
-    fontSize: 24,
-    fontWeight: '800',
-    color: '#1f2937',
-    marginBottom: 8,
-  },
-  statTitle: {
-    fontSize: 14,
-    color: '#6b7280',
     fontWeight: '500',
   },
-  section: {
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#1f2937',
-    marginBottom: 16,
-  },
-  card: {
-    backgroundColor: '#ffffff',
-    padding: 24,
-    borderRadius: 20,
-    alignItems: 'center',
-    shadowColor: '#000',
+  logoutButton: {
+    padding: 12,
+    backgroundColor: '#fee2e2',
+    borderRadius: 16,
+    shadowColor: '#ef4444',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
     elevation: 2,
   },
-  cardText: {
-    color: '#9ca3af',
-  }
+  section: {
+    marginBottom: 28,
+  },
+  sectionHeader: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#64748b',
+    marginBottom: 16,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+  menuContainer: {
+    backgroundColor: '#ffffff',
+    borderRadius: 24,
+    padding: 8,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 10 },
+    shadowOpacity: 0.05,
+    shadowRadius: 20,
+    elevation: 5,
+  },
+  menuItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    borderRadius: 16,
+  },
+  iconBox: {
+    width: 48,
+    height: 48,
+    borderRadius: 14,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
+  },
+  menuTextContainer: {
+    flex: 1,
+  },
+  menuTitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#334155',
+  },
 });
 
 export default AdminDashboard;

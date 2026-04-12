@@ -12,12 +12,13 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ArrowLeft, User, Mail, Lock, ShieldCheck } from 'lucide-react-native';
-import { MockUsers } from '../constants/Users';
+import { useUsers } from '../context/UserContext';
 
 const { width } = Dimensions.get('window');
 
 export default function RegisterScreen() {
   const router = useRouter();
+  const { addUser, getUserByUsername } = useUsers();
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -33,13 +34,13 @@ export default function RegisterScreen() {
       return;
     }
 
-    const existingUser = MockUsers.find((u) => u.username.toLowerCase() === username.toLowerCase());
+    const existingUser = getUserByUsername(username);
     if (existingUser) {
       Alert.alert('Lỗi', 'Tên đăng nhập đã tồn tại.');
       return;
     }
 
-    MockUsers.push({ username, password, role: 'user' });
+    addUser({ username, email, password, role: 'user' });
 
     if (Platform.OS === 'web') {
       window.alert('Đăng ký tài khoản thành công! Vui lòng đăng nhập.');

@@ -12,21 +12,25 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Monitor, Lock, User, ChevronRight } from 'lucide-react-native';
-import { MockUsers } from '../constants/Users';
+import { useUsers } from '../context/UserContext';
 
 const { width } = Dimensions.get('window');
 
 export default function LoginScreen() {
   const router = useRouter();
+  const { getUserByUsername } = useUsers();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    const user = MockUsers.find(
-      (u) => u.username.toLowerCase() === username.toLowerCase() && u.password === password
-    );
+    const user = getUserByUsername(username);
 
-    if (user) {
+    if (user && user.password === password) {
+      if (user.isLocked) {
+        Alert.alert('Tài khoản bị khóa', 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên.');
+        return;
+      }
+
       if (user.role === 'admin') {
         router.replace('/admin');
       } else {
