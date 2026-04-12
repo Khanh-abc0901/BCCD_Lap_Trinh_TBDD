@@ -1,6 +1,45 @@
-# Welcome to your Expo app 👋
+# BCCD_Lap_Trinh_TBDD
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Dự án Hệ thống quản lý bảo trì thiết bị.
+
+## 👥 Hướng dẫn làm việc nhóm (Git Workflow)
+
+Để tránh xung đột code (conflict), các thành viên hãy tuân thủ quy trình sau:
+
+### 1. Quy tắc đặt tên Nhánh (Branch)
+Mỗi thành viên khi làm tính năng mới hãy tạo một nhánh riêng từ `main`:
+- `feature/ten-tinh-nang` (VD: `feature/login`, `feature/device-list`, ...)
+
+### 2. Quy trình làm việc hàng ngày
+1. **Cập nhật code mới nhất từ main:**
+   ```bash
+   git checkout main
+   git pull origin main
+   ```
+2. **Chuyển về nhánh của mình và lấy code mới từ main sang:**
+   ```bash
+   git checkout feature/ten-cua-ban
+   git merge main
+   ```
+3. **Thực hiện code và commit:**
+   ```bash
+   git add .
+   git commit -m "Mô tả việc vừa làm"
+   git push origin feature/ten-cua-ban
+   ```
+
+### 3. Cách tổng hợp bài (Merge)
+- **KHÔNG** tự ý merge vào `main` tại máy cục bộ.
+- Truy cập vào GitHub của dự án, chọn **New Pull Request**.
+- Chọn nhánh của bạn để merge vào `main`.
+- Nhờ 1 thành viên khác trong nhóm kiểm tra rồi mới nhấn **Confirm Merge**.
+
+### 4. Cách xử lý khi bị Xung đột (Conflict)
+Nếu GitHub báo "This branch has conflicts":
+1. Chuyển về nhánh của bạn: `git checkout feature/ten-cua-ban`
+2. Lấy code mới nhất: `git pull origin main`
+3. Git sẽ báo các tệp bị lỗi. Mở code ra, tìm các đoạn có dấu `<<<< HEAD`, chọn đoạn code đúng và xóa các dấu đánh dấu của Git.
+4. `git add .`, `git commit` và push lại lên GitHub.
 
 ## Get started
 
